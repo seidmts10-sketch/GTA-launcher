@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D12">
+
+    <!-- Фоновый арт (положи картинку gta_bg.jpg в res/drawable) -->
+    <ImageView
+        android:id="@+id/ivBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/gta_bg"
+        android:alpha="0.75" />
+
+    <!-- Затемняющий градиент для читаемости текста -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:alpha="0.35" />
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: Переключение режимов + Инфо -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Табы ОНЛАЙН / СЮЖЕТ -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_glass_panel"
+            android:padding="4dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnTabOnline"
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:text="ОНЛАЙН"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#AAAAAA"
+                android:background="@android:color/transparent" />
+
+            <Button
+                android:id="@+id/btnTabStory"
+                android:layout_width="110dp"
+                android:layout_height="match_parent"
+                android:text="СЮЖЕТ"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:backgroundTint="#FFFFFF" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Бейдж HD и статус пути -->
+        <TextView
+            android:id="@+id/tvStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_panel"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="HD • Папка не выбрана"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ЦЕНТРАЛЬНАЯ КАРТОЧКА ИГРЫ -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_glass_panel"
+        android:padding="16dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar">
+
+        <!-- Постер игры (положи gta_cover.jpg в res/drawable) -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="135dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/gta_cover" />
+
+        <LinearLayout
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvGameTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Grand Theft Auto V"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvModeDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Сюжетный режим • Лос-Сантос"
+                android:textColor="#CCCCCC"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvFolderPath"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Путь: требуется указать папку с игрой"
+                android:textColor="#F5A623"
+                android:textSize="11sp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ ДЕЙСТВИЙ -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- ГЛАВНАЯ КНОПКА (При 1-м входе: Найти папку / Далее: ИГРАТЬ) -->
+        <Button
+            android:id="@+id/btnMainAction"
+            android:layout_width="230dp"
+            android:layout_height="52dp"
+            android:background="@drawable/btn_folder_gradient"
+            android:text="НАЙТИ ПАПКУ GTA 5"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Кнопка MODS -->
+        <Button
+            android:id="@+id/btnMods"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_glass_panel"
+            android:text="Y  Mods"
+            android:textColor="#FFFFFF"
+            android:paddingHorizontal="16dp"
+            android:layout_marginEnd="10dp" />
+
+        <!-- Кнопка НАСТРОЙКИ -->
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_glass_panel"
+            android:text="≡  Настройки"
+            android:textColor="#FFFFFF"
+            android:paddingHorizontal="16dp"
+            android:layout_marginEnd="10dp" />
+
+        <!-- Полезная фича: Сменить папку (если перенесли кэш) -->
+        <Button
+            android:id="@+id/btnChangeFolder"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_glass_panel"
+            android:text="📁 Папка"
+            android:textColor="#FFFFFF"
+            android:paddingHorizontal="14dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
